@@ -19,11 +19,15 @@
 <script>
 /* Konfigurasi awam Supabase akan dimasukkan selepas projek Supabase diwujudkan.
    Jangan masukkan service_role key atau rahsia Cloudinary dalam fail ini. */
-const SUPABASE_URL = "MASUKKAN_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "MASUKKAN_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://vnlgnffytxnjudfggnep.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_WjRMSaf8zh43185jazMi1A_aX0XIT5V";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("MASUKKAN") && !SUPABASE_ANON_KEY.includes("MASUKKAN");
-const statusEl=document.getElementById("formStatus");\nconst photoInput=document.getElementById("guestPhoto");\nphotoInput.addEventListener("change",()=>{const file=photoInput.files&&photoInput.files[0],preview=document.getElementById("photoPreview"),note=document.getElementById("photoStatus");if(!file){preview.style.display="none";preview.removeAttribute("src");note.textContent="Pilih gambar untuk melihat pratonton.";return;}if(!file.type.startsWith("image/")){photoInput.value="";note.textContent="Sila pilih fail gambar yang sah.";return;}if(file.size>10*1024*1024){photoInput.value="";note.textContent="Saiz gambar mestilah tidak melebihi 10 MB.";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";note.textContent="Gambar dipilih. Ia belum dihantar ke galeri kerana sambungan Cloudinary belum disediakan.";});
+const statusEl=document.getElementById("formStatus");
+const photoInput=document.getElementById("guestPhoto");
+photoInput.addEventListener("change",()=>{const file=photoInput.files&&photoInput.files[0],preview=document.getElementById("photoPreview"),note=document.getElementById("photoStatus");if(!file){preview.style.display="none";preview.removeAttribute("src");note.textContent="Pilih gambar untuk melihat pratonton.";return;}if(!file.type.startsWith("image/")){photoInput.value="";note.textContent="Sila pilih fail gambar yang sah.";return;}if(file.size>10*1024*1024){photoInput.value="";note.textContent="Saiz gambar mestilah tidak melebihi 10 MB.";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";note.textContent="Gambar dipilih. Ia belum dihantar ke galeri kerana sambungan Cloudinary belum disediakan.";});
 if(configured){
+ statusEl.textContent="Sambungan Supabase sedang diuji. Sila lengkapkan persediaan jadual pangkalan data sebelum menghantar ucapan.";
+
  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=async()=>{
   const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   document.getElementById("sendBtn").disabled=false;
